@@ -3,6 +3,19 @@
   GPLv3 — https://www.gnu.org/licenses/gpl-3.0.en.html
 ]] --
 
+-- Keep loadfile private to this script and its modules.
+local loadfile, compileNext = loadfile, function() end
+if system.compile and os.stat then
+  loadfile, compileNext = assert(loadfile("bytecode.lua"))("SCRIPTS:/bfsuite/")
+end
+local function withCompiler(wakeup)
+  if not wakeup then return end
+  return function(...)
+    compileNext()
+    return wakeup(...)
+  end
+end
+
 local bfsuite = {session = {}}
 package.loaded.bfsuite = bfsuite
 
@@ -111,7 +124,7 @@ local function unsupported_i18n()
     }
 end
 
-local function register_main_tool() system.registerSystemTool({event = bfsuite.app.event, name = bfsuite.config.toolName, icon = bfsuite.config.icon, create = bfsuite.app.create, wakeup = bfsuite.app.wakeup, paint = bfsuite.app.paint, close = bfsuite.app.close}) end
+local function register_main_tool() system.registerSystemTool({event = bfsuite.app.event, name = bfsuite.config.toolName, icon = bfsuite.config.icon, create = bfsuite.app.create, wakeup = withCompiler(bfsuite.app.wakeup), paint = bfsuite.app.paint, close = bfsuite.app.close}) end
 
 local function register_bg_task() system.registerTask({name = bfsuite.config.bgTaskName, key = bfsuite.config.bgTaskKey, wakeup = bfsuite.tasks.wakeup, event = bfsuite.tasks.event, init = bfsuite.tasks.init, read = bfsuite.tasks.read, write = bfsuite.tasks.write}) end
 
@@ -156,7 +169,7 @@ local function register_widgets(widgetList)
             end
             bfsuite.widgets[base] = scriptModule
 
-            system.registerWidget({name = v.name, key = v.key, event = scriptModule.event, create = scriptModule.create, paint = scriptModule.paint, wakeup = scriptModule.wakeup, build = scriptModule.build, close = scriptModule.close, configure = scriptModule.configure, read = scriptModule.read, write = scriptModule.write, persistent = scriptModule.persistent or false, menu = scriptModule.menu, title = scriptModule.title})
+            system.registerWidget({name = v.name, key = v.key, event = scriptModule.event, create = scriptModule.create, paint = scriptModule.paint, wakeup = withCompiler(scriptModule.wakeup), build = scriptModule.build, close = scriptModule.close, configure = scriptModule.configure, read = scriptModule.read, write = scriptModule.write, persistent = scriptModule.persistent or false, menu = scriptModule.menu, title = scriptModule.title})
         end
     end
 end

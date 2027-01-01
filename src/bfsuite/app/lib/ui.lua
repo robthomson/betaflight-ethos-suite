@@ -399,7 +399,6 @@ function ui.openMainMenu()
                 text = pvalue.title,
                 icon = app.gfx_buttons["mainmenu"][pidx],
                 options = FONT_S,
-                paint = function() end,
                 press = function()
                     preferences.menulastselected["mainmenu"] = pidx
                     local speed = false
@@ -482,7 +481,6 @@ function ui.openMainMenuSub(activesection)
                 text = "MENU",
                 icon = nil,
                 options = FONT_S,
-                paint = function() end,
                 press = function()
                     app.lastIdx = nil
                     bfsuite.session.lastPage = nil
@@ -516,7 +514,6 @@ function ui.openMainMenuSub(activesection)
                             text = page.title,
                             icon = app.gfx_buttons[activesection][pidx],
                             options = FONT_S,
-                            paint = function() end,
                             press = function()
                                 preferences.menulastselected[activesection] = pidx
                                 local speed = false
@@ -1364,7 +1361,6 @@ function ui.navigationButtons(x, y, w, h)
             text = "@i18n(app.navigation_menu)@",
             icon = nil,
             options = FONT_S,
-            paint = function() end,
             press = function()
                 if app.Page and app.Page.onNavMenu then
                     app.Page.onNavMenu(app.Page)
@@ -1383,7 +1379,6 @@ function ui.navigationButtons(x, y, w, h)
             text = "@i18n(app.navigation_save)@",
             icon = nil,
             options = FONT_S,
-            paint = function() end,
             press = function()
                 if app.Page and app.Page.onSaveMenu then
                     app.Page.onSaveMenu(app.Page)
@@ -1399,7 +1394,6 @@ function ui.navigationButtons(x, y, w, h)
             text = "@i18n(app.navigation_reload)@",
             icon = nil,
             options = FONT_S,
-            paint = function() end,
             press = function()
                 if app.Page and app.Page.onReloadMenu then
                     app.Page.onReloadMenu(app.Page)
@@ -1411,7 +1405,7 @@ function ui.navigationButtons(x, y, w, h)
         })
     end
 
-    if navButtons.tool == true then app.formNavigationFields['tool'] = form.addButton(line, {x = toolOffset, y = y, w = wS, h = h}, {text = "@i18n(app.navigation_tools)@", icon = nil, options = FONT_S, paint = function() end, press = function() app.Page.onToolMenu() end}) end
+    if navButtons.tool == true then app.formNavigationFields['tool'] = form.addButton(line, {x = toolOffset, y = y, w = wS, h = h}, {text = "@i18n(app.navigation_tools)@", icon = nil, options = FONT_S, press = function() app.Page.onToolMenu() end}) end
 
     if navButtons.help == true then
         local section = app.lastScript:match("([^/]+)")
@@ -1423,7 +1417,6 @@ function ui.navigationButtons(x, y, w, h)
                 text = "@i18n(app.navigation_help)@",
                 icon = nil,
                 options = FONT_S,
-                paint = function() end,
                 press = function()
                     if app.Page and app.Page.onHelpMenu then
                         app.Page.onHelpMenu(app.Page)
@@ -1437,7 +1430,7 @@ function ui.navigationButtons(x, y, w, h)
                 end
             })
         else
-            app.formNavigationFields['help'] = form.addButton(line, {x = helpOffset, y = y, w = wS, h = h}, {text = "@i18n(app.navigation_help)@", icon = nil, options = FONT_S, paint = function() end, press = function() end})
+            app.formNavigationFields['help'] = form.addButton(line, {x = helpOffset, y = y, w = wS, h = h}, {text = "@i18n(app.navigation_help)@", icon = nil, options = FONT_S, press = function() end})
             app.formNavigationFields['help']:enable(false)
         end
     end

@@ -1,3 +1,12 @@
+# 1.0.3
+
+- Cache Lua modules as they are used so later starts can load compiled code. Outdated or unreadable caches are rebuilt automatically.
+- Restore menu buttons and support the X18 and X20 tool window sizes on Ethos 26.2.
+
+For manual updates, remove old .luac files before copying the new scripts.
+
+***
+
 #1.0.2
 
 Support for twlite pro module running twin protocol

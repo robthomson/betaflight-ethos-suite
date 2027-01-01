@@ -8,6 +8,10 @@ local bfsuite = require("bfsuite")
 local LCD_W, LCD_H = lcd.getWindowSize()
 local resolution = LCD_W .. "x" .. LCD_H
 
+-- Ethos 26.2 reports a slightly different usable tool area on X20 and X18.
+if resolution == "790x406" then resolution = "784x406" end
+if resolution == "472x287" then resolution = "472x288" end
+
 local supportedRadios = {
 
     ["784x406"] = {
